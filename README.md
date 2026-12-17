@@ -1,4 +1,4 @@
-# SprintFlow - Task Management Application
+# SprintFlow – Task Management Application
 
 ## Project Overview
 
@@ -42,7 +42,6 @@ This project was developed as part of the Frigga Cloud Software Developer Intern
 - Visual Studio Code
 - Code0 VS Code Extension
 - Git and GitHub
-- Browser-based API testing
 
 ## Project Architecture
 
@@ -69,6 +68,12 @@ SprintFlow/
 |   |   |-- taskRoutes.js
 |   |-- server.js
 |   |-- package.json
+|
+|-- screenshots/
+|   |-- dashboard.png
+|   |-- add-task.png.jpeg
+|   |-- edit-task.png.jpeg
+|   |-- task-list.png.jpeg
 |
 |-- .gitignore
 |-- README.md
@@ -108,9 +113,7 @@ cd server
 npm install
 ```
 
-Create a `.env` file inside the `server` directory.
-
-Add your MongoDB connection string:
+Create a `.env` file inside the `server` directory and add your MongoDB connection string:
 
 ```env
 MONGO_URI=your_mongodb_connection_string
@@ -199,7 +202,7 @@ The following checks were performed during development:
 
 Full automated API integration testing has not been completed.
 
-## AI-Assisted Development Experience - Code0
+## AI-Assisted Development Experience – Code0
 
 Code0 was used as a development assistance tool during the project. Its suggestions were reviewed, and changes were tested independently.
 
@@ -242,12 +245,21 @@ I reviewed the suggested changes, checked the modified files, and independently 
 
 ## Screenshots
 
-Screenshots of the following application features will be included here:
+### Dashboard
 
-- Dashboard
-- Task creation
-- Task editing
-- Task list with different statuses and priorities
+![SprintFlow Dashboard](screenshots/dashboard.png)
+
+### Task Creation
+
+![Task Creation](screenshots/add-task.png.jpeg)
+
+### Task Editing
+
+![Task Editing](screenshots/edit-task.png.jpeg)
+
+### Task List
+
+![Task List](screenshots/task-list.png.jpeg)
 
 ## Future Improvements
 
@@ -263,4 +275,4 @@ Screenshots of the following application features will be included here:
 
 B.Tech Information Technology
 
-Project: SprintFlow - MERN Stack Task Management Application
+Project: SprintFlow – MERN Stack Task Management Application

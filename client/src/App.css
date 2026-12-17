@@ -1,0 +1,928 @@
+
+/* ==============================
+   SPRINTFLOW - MAIN DESIGN
+============================== */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  color: #1d2939;
+}
+
+body {
+  margin: 0;
+  background: #f4f7fb;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Main layout */
+
+.app {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f7fb;
+}
+
+/* ==============================
+   SIDEBAR
+============================== */
+
+.sidebar {
+  width: 245px;
+  min-width: 245px;
+  min-height: 100vh;
+  padding: 30px 20px;
+  background: #ffffff;
+  border-right: 1px solid #e9edf3;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  margin: 0 0 45px;
+  color: #526da8;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.menu-label {
+  margin: 0 0 15px 10px;
+  color: #98a2b3;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.menu {
+  padding: 13px 15px;
+  margin-bottom: 8px;
+  border-radius: 9px;
+  color: #667085;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.menu:hover {
+  background: #f2f5fb;
+  color: #526da8;
+}
+
+.menu.active {
+  background: #edf2fc;
+  color: #526da8;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 15px 10px;
+  border-top: 1px solid #edf0f5;
+}
+
+.sidebar-bottom p {
+  margin-bottom: 7px;
+  color: #98a2b3;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.sidebar-bottom span {
+  color: #526da8;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ==============================
+   MAIN CONTENT
+============================== */
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 0 38px;
+}
+
+.topbar {
+  min-height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e9edf3;
+  color: #8a94a6;
+  font-size: 13px;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #344054;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #e8efff;
+  color: #526da8;
+  font-weight: 800;
+}
+
+/* ==============================
+   WELCOME SECTION
+============================== */
+
+.welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 35px 0 28px;
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+  color: #7290c7;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.welcome h1 {
+  margin: 0;
+  color: #202b40;
+  font-size: 27px;
+  font-weight: 750;
+}
+
+.welcome p:not(.eyebrow) {
+  margin: 10px 0 0;
+  color: #8490a2;
+  font-size: 14px;
+}
+
+/* Buttons */
+
+.primary-btn {
+  padding: 12px 19px;
+  border: none;
+  border-radius: 9px;
+  background: #607fb9;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.primary-btn:hover {
+  background: #4e6da8;
+  transform: translateY(-1px);
+}
+
+.primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.secondary-btn {
+  padding: 11px 18px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #667085;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Error message */
+
+.error-message {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 12px 15px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fff1f1;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.error-message button {
+  border: none;
+  background: transparent;
+  color: #b42318;
+  font-size: 20px;
+}
+
+/* ==============================
+   TASK FORM
+============================== */
+
+.task-form {
+  margin-bottom: 28px;
+  padding: 25px;
+  border: 1px solid #e8edf5;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 4px 15px rgba(37, 55, 90, 0.04);
+}
+
+.form-heading {
+  margin-bottom: 20px;
+}
+
+.form-heading h2 {
+  margin: 0;
+  color: #25324a;
+  font-size: 19px;
+}
+
+.form-heading p {
+  margin: 7px 0 0;
+  color: #98a2b3;
+  font-size: 13px;
+}
+
+.task-form label {
+  display: block;
+  margin: 16px 0 8px;
+  color: #475467;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.task-form input,
+.task-form textarea,
+.task-form select {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  outline: none;
+  background: #ffffff;
+  color: #344054;
+  font-size: 13px;
+}
+
+.task-form textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.task-form input:focus,
+.task-form textarea:focus,
+.task-form select:focus {
+  border-color: #7896cf;
+  box-shadow: 0 0 0 3px rgba(96, 127, 185, 0.1);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+/* ==============================
+   DASHBOARD STATISTICS
+============================== */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 23px;
+}
+
+.stat-card {
+  padding: 20px;
+  border: 1px solid #e9edf4;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(37, 55, 90, 0.025);
+}
+
+.stat-icon {
+  width: 37px;
+  height: 37px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.stat-icon.cyan {
+  background: #e4f7fa;
+  color: #2797a7;
+}
+
+.stat-icon.orange {
+  background: #fff0df;
+  color: #d99139;
+}
+
+.stat-icon.blue {
+  background: #e9efff;
+  color: #5e7cc0;
+}
+
+.stat-icon.green {
+  background: #e6f6ed;
+  color: #30976a;
+}
+
+.stat-card span {
+  display: block;
+  color: #7d889a;
+  font-size: 12px;
+}
+
+.stat-card h2 {
+  margin: 8px 0 4px;
+  color: #25324a;
+  font-size: 27px;
+}
+
+.stat-card small {
+  color: #a0a9b7;
+  font-size: 11px;
+}
+
+/* ==============================
+   OVERALL PROGRESS
+============================== */
+
+.progress-section {
+  margin-bottom: 27px;
+  padding: 22px 24px;
+  border: 1px solid #e9edf4;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.progress-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 17px;
+}
+
+.progress-heading h2 {
+  margin: 0;
+  color: #25324a;
+  font-size: 17px;
+}
+
+.progress-heading p {
+  margin: 7px 0 0;
+  color: #98a2b3;
+  font-size: 12px;
+}
+
+.progress-heading strong {
+  color: #607fb9;
+  font-size: 23px;
+}
+
+.progress-track {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #edf0f5;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: #7293cd;
+  transition: width 0.4s ease;
+}
+
+/* ==============================
+   TASK SECTION
+============================== */
+
+.tasks-section {
+  margin-bottom: 35px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 19px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: #25324a;
+  font-size: 19px;
+}
+
+.section-heading p {
+  margin: 7px 0 0;
+  color: #98a2b3;
+  font-size: 12px;
+}
+
+.task-count {
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #edf2fc;
+  color: #607fb9;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ==============================
+   SEARCH AND FILTER
+============================== */
+
+.task-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+  padding: 15px;
+  border: 1px solid #e9edf4;
+  border-radius: 11px;
+  background: #ffffff;
+}
+
+.search-input,
+.filter-select {
+  min-height: 43px;
+  padding: 10px 13px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #475467;
+  font-size: 13px;
+  outline: none;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.filter-select {
+  min-width: 150px;
+  cursor: pointer;
+}
+
+.search-input:focus,
+.filter-select:focus {
+  border-color: #7896cf;
+  box-shadow: 0 0 0 3px rgba(96, 127, 185, 0.1);
+}
+
+.clear-filters-btn {
+  min-height: 42px;
+  padding: 10px 15px;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  background: #f7f9fc;
+  color: #60708a;
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.clear-filters-btn:hover {
+  border-color: #aabbd2;
+  background: #edf2fc;
+  color: #526da8;
+}
+
+/* ==============================
+   TASK CARDS
+============================== */
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.task-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 22px;
+  border: 1px solid #e9edf4;
+  border-radius: 12px;
+  background: #ffffff;
+  transition: 0.2s;
+}
+
+.task-card:hover {
+  border-color: #cfd9eb;
+  box-shadow: 0 4px 15px rgba(37, 55, 90, 0.045);
+}
+
+.task-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.task-info h3 {
+  margin: 0 0 8px;
+  color: #29364d;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.task-info > p {
+  margin: 0 0 13px;
+  color: #8993a3;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.task-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.status,
+.priority {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.status.pending {
+  background: #fff2df;
+  color: #c3842f;
+}
+
+.status.in-progress {
+  background: #eaf0ff;
+  color: #5877bd;
+}
+
+.status.completed {
+  background: #e5f6ec;
+  color: #2f9562;
+}
+
+.priority.low {
+  background: #f0f1f5;
+  color: #737d8d;
+}
+
+.priority.medium {
+  background: #eaf2ff;
+  color: #5577b4;
+}
+
+.priority.high {
+  background: #fff0ed;
+  color: #ce6658;
+}
+
+.due-date {
+  color: #98a2b3;
+  font-size: 11px;
+}
+
+.due-date span {
+  margin-right: 4px;
+}
+
+/* ==============================
+   TASK ACTION BUTTONS
+============================== */
+
+.task-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.task-actions select {
+  max-width: 130px;
+  padding: 8px 9px;
+  border: 1px solid #dce3ed;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #667085;
+  font-size: 11px;
+  outline: none;
+}
+
+.edit-btn,
+.delete-btn {
+  padding: 8px 12px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.edit-btn {
+  border: 1px solid #dce3ed;
+  background: #ffffff;
+  color: #607fb9;
+}
+
+.edit-btn:hover {
+  background: #edf2fc;
+}
+
+.delete-btn {
+  border: 1px solid #f3d8d8;
+  background: #fff6f5;
+  color: #cb6964;
+}
+
+.delete-btn:hover {
+  background: #fde9e7;
+}
+
+/* Empty state */
+
+.empty {
+  padding: 45px 20px;
+  border: 1px dashed #dce3ed;
+  border-radius: 12px;
+  background: #ffffff;
+  text-align: center;
+  color: #98a2b3;
+  font-size: 13px;
+}
+
+.empty h3 {
+  margin: 0 0 8px;
+  color: #526078;
+  font-size: 17px;
+}
+
+.empty p {
+  margin-bottom: 15px;
+  font-size: 12px;
+}
+
+/* Footer */
+
+.footer {
+  padding: 22px 0;
+  border-top: 1px solid #e9edf3;
+  color: #a0a8b6;
+  text-align: center;
+  font-size: 11px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 1000px) {
+  .main {
+    padding: 0 22px;
+  }
+
+  .sidebar {
+    width: 205px;
+    min-width: 205px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .task-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .task-actions {
+    width: 100%;
+  }
+}
+
+@media (max-width: 650px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    padding: 17px;
+  }
+
+  .logo {
+    margin-bottom: 17px;
+  }
+
+  .menu-label,
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .menu {
+    display: inline-block;
+    width: auto;
+    margin: 0 4px 0 0;
+    padding: 9px 10px;
+  }
+
+  .main {
+    padding: 0 15px;
+  }
+
+  .welcome {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .welcome h1 {
+    font-size: 22px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 15px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .task-filters {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .search-input,
+  .filter-select,
+  .clear-filters-btn {
+    width: 100%;
+  }
+
+  .task-actions {
+    align-items: stretch;
+  }
+
+  .task-actions select {
+    max-width: none;
+  }
+
+  .section-heading {
+    gap: 10px;
+  }
+}
+
+/* Deadline tracking cards */
+.deadline-overview {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 22px 0;
+}
+
+.deadline-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e8eaf0;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(20, 30, 60, 0.04);
+}
+
+.deadline-stat-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.deadline-stat-card p {
+  margin: 0 0 5px;
+  color: #687083;
+  font-size: 13px;
+}
+
+.deadline-stat-card h2 {
+  margin: 0;
+  color: #171923;
+  font-size: 25px;
+}
+
+.deadline-stat-card small {
+  display: block;
+  margin-top: 4px;
+  color: #858b9a;
+  font-size: 11px;
+}
+
+.overdue-card .deadline-stat-icon {
+  color: #dc4545;
+  background: #fff0f0;
+}
+
+.today-card .deadline-stat-icon {
+  color: #d58a16;
+  background: #fff7e8;
+}
+
+.soon-card .deadline-stat-icon {
+  color: #3975d7;
+  background: #edf4ff;
+}
+
+/* Deadline labels inside task cards */
+.due-date {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.deadline-overdue {
+  color: #d33d3d;
+}
+
+.deadline-today {
+  color: #c47b0b;
+}
+
+.deadline-soon {
+  color: #3270c9;
+}
+
+.deadline-normal {
+  color: #687083;
+}
+
+.deadline-completed {
+  color: #26945b;
+}
+
+.deadline-no-date {
+  color: #858b9a;
+}
+
+@media (max-width: 760px) {
+  .deadline-overview {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

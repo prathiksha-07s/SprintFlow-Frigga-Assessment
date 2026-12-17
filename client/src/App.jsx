@@ -4,10 +4,65 @@ import "./App.css";
 
 const API_URL = "http://localhost:5000/api/tasks";
 
+const getApiErrorMessage = async (response, fallback) => {
+  if (response.status === 503) {
+    return "The service is temporarily unavailable. Please try again shortly.";
+  }
+
+  if (response.status >= 500) {
+    return "The server could not complete the request. Please try again.";
+  }
+
+  if (!response.headers.get("content-type")?.includes("application/json")) {
+    return fallback;
+  }
+
+  try {
+    const result = await response.json();
+    return typeof result.message === "string" && result.message.trim()
+      ? result.message
+      : fallback;
+  } catch {
+    return fallback;
+  }
+};
+
+const apiRequest = async (url, options, fallback) => {
+  let response;
+
+  try {
+    response = await fetch(url, options);
+  } catch (error) {
+    if (error.name === "AbortError") return Promise.reject(error);
+    throw new Error("Cannot reach the server. Check your connection and try again.", {
+      cause: error
+    });
+  }
+
+  if (!response.ok) {
+    throw new Error(await getApiErrorMessage(response, fallback));
+  }
+
+  return response;
+};
+
+const apiRequestJson = async (url, options, fallback) => {
+  const response = await apiRequest(url, options, fallback);
+
+  try {
+    return await response.json();
+  } catch (error) {
+    throw new Error("The server returned an invalid response. Please try again.", {
+      cause: error
+    });
+  }
+};
+
 function App() {
   const [tasks, setTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [loadFailed, setLoadFailed] = useState(false);
 
   // Task form states
   const [title, setTitle] = useState("");
@@ -32,25 +87,52 @@ function App() {
   const fetchTasks = async () => {
     try {
       setError("");
-      const response = await fetch(API_URL);
-
-      if (!response.ok) {
-        throw new Error("Unable to load tasks");
-      }
-
-      const data = await response.json();
+      const data = await apiRequestJson(API_URL, undefined, "Unable to load tasks.");
       setTasks(data);
+      setLoadFailed(false);
     } catch (err) {
       setError(err.message);
+      setLoadFailed(true);
     } finally {
       setLoading(false);
     }
   };
 
+   // Initial task loading
   useEffect(() => {
-    fetchTasks();
-  }, []);
+    let isMounted = true;
 
+    const loadTasks = async () => {
+      try {
+        const data = await apiRequestJson(API_URL, undefined, "Unable to load tasks.");
+
+        if (isMounted) {
+          setTasks(data);
+          setLoadFailed(false);
+        }
+      } catch (err) {
+        if (isMounted && err.name !== "AbortError") {
+          setError(err.message || "Unable to load tasks. Please try again.");
+          setLoadFailed(true);
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    const timer = setTimeout(() => {
+      if (isMounted) {
+        loadTasks();
+      }
+    }, 0);
+
+    return () => {
+      isMounted = false;
+      clearTimeout(timer);
+    };
+  }, []);
   // Reset form
   const resetForm = () => {
     setTitle("");
@@ -66,7 +148,20 @@ function App() {
   const addTask = async (e) => {
     e.preventDefault();
 
-    if (!title.trim()) return;
+    if (!title.trim()) {
+      setError("Task title cannot be empty.");
+      return;
+    }
+
+    if (title.trim().length > 120) {
+      setError("Task title cannot exceed 120 characters.");
+      return;
+    }
+
+    if (description.length > 1000) {
+      setError("Description cannot exceed 1000 characters.");
+      return;
+    }
 
     try {
       setSaving(true);
@@ -77,7 +172,7 @@ function App() {
         description: description.trim(),
         priority,
         status,
-        dueDate: dueDate || undefined
+        dueDate: dueDate || null
       };
 
       const url = editingTask
@@ -86,18 +181,13 @@ function App() {
 
       const method = editingTask ? "PUT" : "POST";
 
-      const response = await fetch(url, {
+      await apiRequest(url, {
         method,
         headers: {
           "Content-Type": "application/json"
         },
         body: JSON.stringify(taskData)
-      });
-
-      if (!response.ok) {
-        const result = await response.json();
-        throw new Error(result.message || "Unable to save task");
-      }
+      }, "Unable to save task.");
 
       resetForm();
       await fetchTasks();
@@ -136,17 +226,13 @@ function App() {
     try {
       setError("");
 
-      const response = await fetch(`${API_URL}/${id}`, {
+      await apiRequest(`${API_URL}/${id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({ status: newStatus })
-      });
-
-      if (!response.ok) {
-        throw new Error("Unable to update task");
-      }
+      }, "Unable to update task.");
 
       await fetchTasks();
     } catch (err) {
@@ -165,13 +251,9 @@ function App() {
     try {
       setError("");
 
-      const response = await fetch(`${API_URL}/${id}`, {
+      await apiRequest(`${API_URL}/${id}`, {
         method: "DELETE"
-      });
-
-      if (!response.ok) {
-        throw new Error("Unable to delete task");
-      }
+      }, "Unable to delete task.");
 
       await fetchTasks();
     } catch (err) {
@@ -428,7 +510,7 @@ function App() {
 
         {/* Error message */}
         {error && (
-          <div className="error-message">
+          <div className="error-message" role="alert">
             {error}
             <button onClick={() => setError("")}>×</button>
           </div>
@@ -457,6 +539,7 @@ function App() {
               placeholder="Enter task title"
               value={title}
               onChange={e => setTitle(e.target.value)}
+              maxLength={120}
               required
             />
 
@@ -465,6 +548,7 @@ function App() {
               placeholder="Enter task description"
               value={description}
               onChange={e => setDescription(e.target.value)}
+              maxLength={1000}
             />
 
             <div className="form-grid">
@@ -683,6 +767,21 @@ function App() {
           {loading ? (
             <div className="empty">
               Loading tasks...
+            </div>
+          ) : loadFailed && tasks.length === 0 ? (
+            <div className="empty">
+              <h3>Unable to load tasks</h3>
+              <p>Check your connection and try again.</p>
+              <button
+                type="button"
+                className="clear-filters-btn"
+                onClick={() => {
+                  setLoading(true);
+                  fetchTasks();
+                }}
+              >
+                Try Again
+              </button>
             </div>
           ) : tasks.length === 0 ? (
             <div className="empty">
